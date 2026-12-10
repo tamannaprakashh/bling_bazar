@@ -1232,6 +1232,29 @@
           />
         </div>
 
+        <!-- Publish / Share Edits With Everyone -->
+        <div class="p-3.5 rounded-xl bg-obsidian-850 border border-gold/25 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-gold-champagne">Save for Everyone</p>
+            <span id="settingsSyncStatus" class="text-[10px] px-2 py-0.5 rounded-full bg-obsidian-800 text-gold-light border border-gold/25">
+              Local Mode
+            </span>
+          </div>
+          <p class="text-xs text-gold-ivory/60 leading-relaxed">
+            In Local Mode, edits only save in this browser. To make edits visible to everyone on any device, configure <code class="text-gold-light">FIREBASE_CONFIG</code> in <code class="text-gold-light">index.html</code> for live cloud sync, or download an updated <code class="text-gold-light">index.html</code> with all your edits embedded and upload it to your site.
+          </p>
+          <button
+            id="btnPublishHtml"
+            type="button"
+            class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-gold/15 hover:bg-gold/25 text-gold-light border border-gold/35 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Download Updated index.html (Save for All)
+          </button>
+        </div>
+
         <div class="flex justify-end gap-2 pt-2">
           <button
             type="button"
@@ -1337,6 +1360,10 @@
      * When left empty/null, the app seamlessly uses localStorage + in-memory persistence.
      */
     const FIREBASE_CONFIG = window.__FIREBASE_CONFIG__ || null;
+
+    // /*__EMBEDDED_DATA_START__*/
+    const EMBEDDED_SHOWCASE_DATA = null;
+    // /*__EMBEDDED_DATA_END__*/
 
     const CATEGORIES = [
       'All',
@@ -1476,11 +1503,14 @@
     }
 
     // -------------------- Storage & Firebase --------------------
-    function saveLocal() {
+    function saveLocal(publishedAt = null) {
       try {
+        const existingRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const existingParsed = existingRaw ? JSON.parse(existingRaw) : {};
         localStorage.setItem(
           LOCAL_STORAGE_KEY,
           JSON.stringify({
+            publishedAt: publishedAt || existingParsed.publishedAt || 0,
             config: state.config,
             slots: state.slots,
           })
@@ -1491,15 +1521,25 @@
     }
 
     function loadLocal() {
+      let localParsed = null;
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.config) state.config = { ...defaultConfig, ...parsed.config };
-          if (Array.isArray(parsed.slots)) state.slots = parsed.slots;
-        }
+        if (raw) localParsed = JSON.parse(raw);
       } catch (e) {
-        // Fallback to fresh in-memory state
+        // Ignore parse errors
+      }
+
+      const hasNewerEmbedded =
+        EMBEDDED_SHOWCASE_DATA &&
+        (!localParsed || (EMBEDDED_SHOWCASE_DATA.publishedAt || 0) > (localParsed.publishedAt || 0));
+
+      if (hasNewerEmbedded) {
+        if (EMBEDDED_SHOWCASE_DATA.config) state.config = { ...defaultConfig, ...EMBEDDED_SHOWCASE_DATA.config };
+        if (Array.isArray(EMBEDDED_SHOWCASE_DATA.slots)) state.slots = EMBEDDED_SHOWCASE_DATA.slots;
+        saveLocal(EMBEDDED_SHOWCASE_DATA.publishedAt || Date.now());
+      } else if (localParsed) {
+        if (localParsed.config) state.config = { ...defaultConfig, ...localParsed.config };
+        if (Array.isArray(localParsed.slots)) state.slots = localParsed.slots;
       }
       ensureMinimumSlots();
     }
@@ -2093,7 +2133,55 @@
     document.getElementById('btnAdminSettings').addEventListener('click', () => {
       document.getElementById('toggleShowEmpty').checked = Boolean(state.config.showEmptyToVisitors);
       document.getElementById('inputNewPasscode').value = '';
+      const syncBadge = document.getElementById('settingsSyncStatus');
+      if (syncBadge) {
+        syncBadge.textContent = state.usingFirebase ? 'Cloud Sync Active' : 'Local Mode';
+      }
       openModal('settingsModal');
+    });
+
+    // Publish / Download updated index.html with all edits embedded for everyone
+    document.getElementById('btnPublishHtml').addEventListener('click', async () => {
+      try {
+        let sourceHtml = '';
+        try {
+          const resp = await fetch(window.location.href, { cache: 'no-store' });
+          if (resp.ok) sourceHtml = await resp.text();
+        } catch (e) {
+          // Fallback to serialized DOM if fetch is unavailable (e.g. file://)
+        }
+        if (!sourceHtml) {
+          sourceHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        }
+
+        const payload = JSON.stringify({
+          publishedAt: Date.now(),
+          config: state.config,
+          slots: state.slots,
+        }).replace(/<\/script>/gi, '<\\/script>');
+
+        const markerRegex = /\/\/ \/\*__EMBEDDED_DATA_START__\*\/[\s\S]*?\/\/ \/\*__EMBEDDED_DATA_END__\*\//;
+        const replacementBlock = `// /*__EMBEDDED_DATA_START__*/\n    const EMBEDDED_SHOWCASE_DATA = ${payload};\n    // /*__EMBEDDED_DATA_END__*/`;
+
+        if (!markerRegex.test(sourceHtml)) {
+          showToast('Could not locate data marker in HTML', 'error');
+          return;
+        }
+
+        const updatedHtml = sourceHtml.replace(markerRegex, replacementBlock);
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded updated index.html — upload it to share edits with everyone!');
+      } catch (err) {
+        showToast('Failed to export index.html', 'error');
+      }
     });
 
     document.getElementById('settingsForm').addEventListener('submit', async (e) => {
