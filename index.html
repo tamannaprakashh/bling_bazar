@@ -1359,7 +1359,15 @@
      * Paste your Firebase project config object below to enable real-time cloud sync via Firestore (v11).
      * When left empty/null, the app seamlessly uses localStorage + in-memory persistence.
      */
-    const FIREBASE_CONFIG = window.__FIREBASE_CONFIG__ || null;
+    const FIREBASE_CONFIG = window.__FIREBASE_CONFIG__ || {
+      apiKey: "AIzaSyAFImJlrhnCFo5Y65qDZUeAP5XJfz_ANQw",
+      authDomain: "bling-bazaar.firebaseapp.com",
+      projectId: "bling-bazaar",
+      storageBucket: "bling-bazaar.firebasestorage.app",
+      messagingSenderId: "817009279076",
+      appId: "1:817009279076:web:afa1d98b55bab40adf5f71",
+      measurementId: "G-NY6B37C3F8"
+    };
 
     // /*__EMBEDDED_DATA_START__*/
     const EMBEDDED_SHOWCASE_DATA = null;
@@ -1559,9 +1567,11 @@
       if (added.length > 0) {
         saveLocal();
         if (state.usingFirebase && db && fs) {
+          const batch = fs.writeBatch(db);
           for (const slot of added) {
-            await fs.setDoc(fs.doc(db, 'slots', slot.id), slot);
+            batch.set(fs.doc(db, 'slots', slot.id), slot);
           }
+          await batch.commit();
         }
       }
     }
@@ -1628,7 +1638,7 @@
           if (snap.exists()) {
             state.config = { ...defaultConfig, ...snap.data() };
             saveLocal();
-            renderHeader();
+            renderAll();
           } else {
             await fs.setDoc(fs.doc(db, 'stall', 'config'), state.config);
           }
