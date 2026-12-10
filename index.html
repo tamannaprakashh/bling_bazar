@@ -468,6 +468,18 @@
         </button>
 
         <button
+          id="btnAdminDashboard"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-obsidian-800 hover:bg-obsidian-700 text-gold-light border border-gold/35 transition cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+          <span>Dashboard</span>
+          <span id="dashboardSoldBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-gold/20 text-gold-light">0</span>
+        </button>
+
+        <button
           id="btnEditStallInfo"
           type="button"
           class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-obsidian-800 hover:bg-obsidian-700 text-gold-champagne border border-gold/25 transition cursor-pointer"
@@ -940,7 +952,7 @@
   <!-- 3. Slot Editor Modal -->
   <div
     id="slotEditorModal"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+    class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
   >
@@ -1031,6 +1043,7 @@
                   <option value="Pearl Beaded Necklace">Pearl Beaded Necklace</option>
                   <option value="Payal">Payal</option>
                   <option value="Hair Accessories">Hair Accessories</option>
+                  <option value="Jewellery Sets">Jewellery Sets</option>
                 </select>
               </div>
 
@@ -1266,6 +1279,53 @@
     </div>
   </div>
 
+  <!-- 7. Admin Sold Pieces Dashboard Modal -->
+  <div
+    id="dashboardModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="animate-modal-in w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-obsidian-800 border border-gold/30 shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-gold/15 flex items-center justify-between bg-obsidian-900/60">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Admin Sales Overview</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-champagne">Sold Pieces Dashboard</h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal="dashboardModal"
+          class="p-2 rounded-full bg-obsidian-850 text-gold-ivory/70 hover:text-gold-light border border-gold/20 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Summary KPIs -->
+      <div class="px-5 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5 border-b border-gold/15 bg-obsidian-850/60">
+        <div class="p-4 rounded-xl bg-obsidian-800 border border-gold/25">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-gold/80 font-semibold">Total Sold Pieces</p>
+          <p id="dashboardTotalSold" class="mt-1 font-serif text-3xl font-bold text-gold-champagne">0</p>
+          <p class="mt-0.5 text-xs text-gold-ivory/50">Pieces marked as Sold Out</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-obsidian-800 border border-gold/35 shadow-[0_0_24px_-8px_rgba(212,175,55,0.25)]">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-gold/80 font-semibold">Total Estimated Cost</p>
+          <p id="dashboardTotalCost" class="mt-1 font-serif text-3xl font-bold text-gold-foil">₹0</p>
+          <p id="dashboardCostNote" class="mt-0.5 text-xs text-gold-ivory/50">Sum of all sold pieces</p>
+        </div>
+      </div>
+
+      <!-- Sold Pieces List -->
+      <div id="dashboardSoldList" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1289,6 +1349,7 @@
       'Pearl Beaded Necklace',
       'Payal',
       'Hair Accessories',
+      'Jewellery Sets',
     ];
     const DEFAULT_SLOT_COUNT = 80;
     const LOCAL_STORAGE_KEY = 'artisan_jewellery_showcase_v1';
@@ -1343,6 +1404,17 @@
         (slot.price !== undefined && slot.price !== null && String(slot.price).trim() !== '') ||
         (slot.description && slot.description.trim())
       );
+    }
+
+    function parseNumericPrice(price) {
+      const raw = String(price ?? '').trim();
+      if (!raw) return null;
+      const cleaned = raw.replace(/[₹,\s]/g, '');
+      const num = Number(cleaned);
+      if (!Number.isNaN(num) && Number.isFinite(num) && cleaned !== '' && num >= 0) {
+        return num;
+      }
+      return null;
     }
 
     function formatPrice(price) {
@@ -1595,8 +1667,10 @@
       const openAuthBtn = document.getElementById('btnOpenAdminAuth');
       const filledCount = state.slots.filter(isSlotFilled).length;
       const totalCount = state.slots.length;
+      const soldCount = state.slots.filter((s) => s.status === 'Sold Out').length;
 
       document.getElementById('adminSlotCounter').textContent = `Filled: ${filledCount} / ${totalCount} slots`;
+      document.getElementById('dashboardSoldBadge').textContent = String(soldCount);
 
       if (state.isAdmin) {
         toolbar.classList.remove('hidden');
@@ -1605,6 +1679,96 @@
         toolbar.classList.add('hidden');
         openAuthBtn.classList.remove('hidden');
       }
+    }
+
+    function renderDashboard() {
+      const soldSlots = state.slots.filter((s) => s.status === 'Sold Out');
+      let totalCost = 0;
+      let tbaCount = 0;
+
+      for (const slot of soldSlots) {
+        const val = parseNumericPrice(slot.price);
+        if (val !== null) {
+          totalCost += val;
+        } else {
+          tbaCount += 1;
+        }
+      }
+
+      document.getElementById('dashboardTotalSold').textContent = String(soldSlots.length);
+      document.getElementById('dashboardTotalCost').textContent = `₹${totalCost.toLocaleString('en-IN')}`;
+      document.getElementById('dashboardCostNote').textContent =
+        tbaCount > 0
+          ? `Includes ${soldSlots.length - tbaCount} priced piece(s) (+ ${tbaCount} with Price TBA)`
+          : 'Sum of all sold pieces';
+
+      const listEl = document.getElementById('dashboardSoldList');
+      if (soldSlots.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-xl bg-obsidian-850/60 border border-gold/15">
+            <p class="font-serif text-lg text-gold-champagne">No sold pieces yet</p>
+            <p class="mt-1 text-xs sm:text-sm text-gold-ivory/55">
+              Edit any jewellery slot and change its Status to <span class="text-gold-light font-medium">Sold Out</span> to track it here.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = soldSlots
+        .map((slot) => {
+          const displayName = slot.name?.trim() || `Slot #${slot.slotNumber}`;
+          const displayPrice = formatPrice(slot.price);
+          return `
+            <div class="p-3 sm:p-3.5 rounded-xl bg-obsidian-850 border border-gold/20 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden bg-obsidian-950 border border-gold/20 shrink-0 flex items-center justify-center">
+                  ${
+                    slot.image
+                      ? `<img src="${escapeHtml(slot.image)}" alt="${escapeHtml(displayName)}" class="w-full h-full object-cover" />`
+                      : `<span class="font-serif text-xs text-gold/75">#${slot.slotNumber}</span>`
+                  }
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-obsidian-800 text-gold-light border border-gold/25 shrink-0">
+                      Slot #${slot.slotNumber}
+                    </span>
+                    <span class="text-[10px] uppercase tracking-wider text-gold-ivory/55 truncate">
+                      ${escapeHtml(slot.category || 'Other')}
+                    </span>
+                  </div>
+                  <p class="mt-1 font-serif text-sm sm:text-base font-semibold text-gold-champagne truncate">
+                    ${escapeHtml(displayName)}
+                  </p>
+                  <p class="text-[11px] text-gold-ivory/55 truncate">
+                    ${slot.artisan?.trim() ? `By ${escapeHtml(slot.artisan.trim())}` : 'Artisan TBA'}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="font-serif text-base sm:text-lg font-bold ${slot.price ? 'text-gold-foil' : 'text-gold-ivory/45'}">
+                  ${escapeHtml(displayPrice)}
+                </span>
+                <button
+                  type="button"
+                  data-dashboard-edit="${escapeHtml(slot.id)}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-gold/15 hover:bg-gold/25 text-gold-light border border-gold/30 transition cursor-pointer"
+                >
+                  Edit
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('button[data-dashboard-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openSlotEditor(btn.dataset.dashboardEdit);
+        });
+      });
     }
 
     function renderCategoryPills() {
@@ -1764,6 +1928,9 @@
       renderAdminToolbar();
       renderCategoryPills();
       renderGallery();
+      if (!document.getElementById('dashboardModal').classList.contains('hidden')) {
+        renderDashboard();
+      }
       if (state.spotlightSlotId) {
         const current = state.slots.find((s) => s.id === state.spotlightSlotId);
         if (current) populateSpotlight(current);
@@ -1894,6 +2061,12 @@
       renderAll();
       showToast(`Added Slot #${newSlot.slotNumber}`);
       openSlotEditor(newSlot.id);
+    });
+
+    // Admin Sold Pieces Dashboard
+    document.getElementById('btnAdminDashboard').addEventListener('click', () => {
+      renderDashboard();
+      openModal('dashboardModal');
     });
 
     // Edit Stall Info
@@ -2149,7 +2322,7 @@
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        const openSubModals = ['slotEditorModal', 'passcodeModal', 'stallInfoModal', 'settingsModal', 'deleteModal'];
+        const openSubModals = ['slotEditorModal', 'passcodeModal', 'stallInfoModal', 'settingsModal', 'deleteModal', 'dashboardModal'];
         for (const id of openSubModals) {
           if (!document.getElementById(id).classList.contains('hidden')) {
             closeModal(id);
