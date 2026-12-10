@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Tamanna Prakash" />
+  <title>Artisan Jewellery Showcase — Kaushal Mela</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          colors: {
+            obsidian: {
+              950: '#070709',
+              900: '#0B0A0E',
+              850: '#0D0C11',
+              800: '#16151C',
+              700: '#1F1D27',
+            },
+            gold: {
+              light: '#F0D78C',
+              DEFAULT: '#D4AF37',
+              dark: '#B5891C',
+              champagne: '#F5E6C4',
+              ivory: '#EDE6D6',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --bg-card: #16151C;
+      --bg-input: #0D0C11;
+      --gold-light: #F0D78C;
+      --gold-mid: #D4AF37;
+      --gold-dark: #B5891C;
+      --champagne: #F5E6C4;
+      --ivory: #EDE6D6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070709;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.08), transparent),
+        radial-gradient(circle at 85% 90%, rgba(181, 137, 28, 0.05), transparent 45%);
+      color: #EDE6D6;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Gold-foil gradient text */
+    .text-gold-foil {
+      background: linear-gradient(135deg, #F5E6C4 0%, #F0D78C 32%, #D4AF37 65%, #B5891C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Metallic gold button gradient */
+    .btn-gold {
+      background: linear-gradient(135deg, #F0D78C 0%, #D4AF37 52%, #B5891C 100%);
+      color: #070709;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 6px 24px -4px rgba(212, 175, 55, 0.42);
+      transform: translateY(-1px);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Subtle gold shimmer top hairline */
+    .header-shimmer-line {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(181, 137, 28, 0.35) 20%,
+        #F0D78C 50%,
+        rgba(181, 137, 28, 0.35) 80%,
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      animation: shimmerLine 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmerLine {
+      0%, 100% { background-position: 0% 50%; opacity: 0.85; }
+      50% { background-position: 100% 50%; opacity: 1; }
+    }
+
+    /* Blinging gold-foil title shimmer & sparkle twinkle */
+    .title-bling-shimmer {
+      background: linear-gradient(
+        110deg,
+        #F5E6C4 0%,
+        #D4AF37 22%,
+        #FFF6D6 45%,
+        #F0D78C 55%,
+        #B5891C 78%,
+        #F5E6C4 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldFoilShimmer 5.5s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(212, 175, 55, 0.28));
+    }
+
+    @keyframes goldFoilShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .sparkle-twinkle {
+      animation: sparkleTwinkle 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(240, 215, 140, 0.85));
+    }
+    .sparkle-delay-1 { animation-delay: 0s; }
+    .sparkle-delay-2 { animation-delay: 0.65s; }
+    .sparkle-delay-3 { animation-delay: 1.3s; }
+    .sparkle-delay-4 { animation-delay: 1.95s; }
+    .sparkle-delay-5 { animation-delay: 0.95s; }
+    .sparkle-delay-6 { animation-delay: 2.3s; }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.55) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(22deg);
+      }
+    }
+
+    /* Luxury card styling */
+    .jewel-card {
+      background: linear-gradient(180deg, #181720 0%, #131218 100%);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+    .jewel-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(240, 215, 140, 0.48);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.85), 0 0 20px -6px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Velvet placeholder texture for empty slots */
+    .velvet-frame {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
+        linear-gradient(145deg, #121117 0%, #09090C 100%);
+    }
+
+    /* Modal entrance animation */
+    @keyframes modalZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-modal-in {
+      animation: modalZoomIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2733;
+      border-radius: 999px;
+      border: 2px solid #070709;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B5891C;
+    }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Mobile View Preview Mode (toggled from desktop) */
+    body.mobile-preview {
+      max-width: 430px;
+      margin: 16px auto;
+      border: 2px solid rgba(212, 175, 55, 0.38);
+      border-radius: 28px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.92), 0 0 30px rgba(212, 175, 55, 0.12);
+      min-height: calc(100vh - 32px);
+      overflow-x: hidden;
+    }
+    body.mobile-preview #galleryGrid {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+      gap: 1.25rem !important;
+    }
+    body.mobile-preview #stallTitle {
+      font-size: 4.7rem !important;
+      line-height: 1.05 !important;
+      overflow-wrap: break-word;
+    }
+    body.mobile-preview .header-controls-bar {
+      position: static !important;
+      justify-content: space-between !important;
+      margin-bottom: 1rem !important;
+    }
+    body.mobile-preview .filter-bar-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    body.mobile-preview .filter-bar-search {
+      width: 100% !important;
+    }
+    body.mobile-preview #spotlightModal {
+      max-width: 430px;
+      margin: 16px auto;
+      border-radius: 28px;
+      border: 2px solid rgba(212, 175, 55, 0.38);
+    }
+    body.mobile-preview #spotlightCard > div {
+      grid-template-columns: 1fr !important;
+      gap: 1.5rem !important;
+    }
+    body.mobile-preview #spotlightTitle {
+      font-size: 1.875rem !important;
+    }
+    body.mobile-preview #btnSpotlightPrevDesktop,
+    body.mobile-preview #btnSpotlightNextDesktop {
+      display: none !important;
+    }
+    body.mobile-preview #spotlightMobileNav {
+      display: flex !important;
+    }
+
+    /* Homepage & Main Page Opening Animation */
+    #landingPage {
+      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #landingPage.landing-exit {
+      opacity: 0 !important;
+      transform: scale(1.04) !important;
+      pointer-events: none;
+    }
+
+    @keyframes showcaseReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-showcase-reveal {
+      animation: showcaseReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatOrnament {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatOrnament 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-gold-champagne">
+
+  <!-- ==================== HOMEPAGE (OPENS FIRST) ==================== -->
+  <section
+    id="landingPage"
+    role="button"
+    tabindex="0"
+    aria-label="Enter Artisan Jewellery Showcase"
+    class="fixed inset-0 z-[70] bg-obsidian-950 overflow-y-auto flex flex-col justify-between cursor-pointer select-none"
+    style="background-image: radial-gradient(ellipse 85% 55% at 50% 35%, rgba(212, 175, 55, 0.12), transparent), radial-gradient(circle at 15% 80%, rgba(181, 137, 28, 0.07), transparent 45%), radial-gradient(circle at 85% 20%, rgba(240, 215, 140, 0.06), transparent 40%);"
+  >
+    <div class="header-shimmer-line shrink-0"></div>
+
+    <div class="relative flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-10 text-center max-w-7xl mx-auto w-full">
+      <!-- Subtle Floating Jewellery Stall Ornaments -->
+      <div aria-hidden="true" class="animate-float-slow pointer-events-none hidden sm:flex items-center gap-6 mb-5 text-gold/55">
+        <!-- Diamond Gem Icon -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6zm0 0l6 18m6-18l-6 18M2 9h20" />
+        </svg>
+        <span class="h-px w-10 bg-gradient-to-r from-transparent via-gold/40 to-transparent"></span>
+        <!-- Crown / Tiara Ornament -->
+        <svg class="w-7 h-7 text-gold-light/70" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18M4 15l2-8 6 4 6-4 2 8H4z" />
+        </svg>
+        <span class="h-px w-10 bg-gradient-to-r from-transparent via-gold/40 to-transparent"></span>
+        <!-- Pearl / Ring Motif -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <circle cx="12" cy="14" r="6" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 6.5L12 3l2.5 3.5L12 8.5 9.5 6.5z" />
+        </svg>
+      </div>
+
+      <!-- Top Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-800/90 border border-gold/35 mb-5 shadow-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-light animate-pulse"></span>
+        <span id="landingBadge" class="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-gold-champagne">
+          KAUSHAL MELA • HANDCRAFTED COLLECTION
+        </span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-light animate-pulse"></span>
+      </div>
+
+      <!-- Blinging Stall Title -->
+      <div class="relative w-full py-2">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-10 top-1/2 -translate-y-1/2 h-28 sm:h-40 rounded-full bg-gold/12 blur-3xl"
+        ></div>
+
+        <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-1 pointer-events-none absolute -top-2 left-2 sm:left-8 w-5 h-5 sm:w-8 sm:h-8 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+        </svg>
+        <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-2 pointer-events-none absolute top-1/4 left-12 sm:left-24 w-3.5 h-3.5 sm:w-5 sm:h-5 text-gold-champagne" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+        </svg>
+        <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-3 pointer-events-none absolute -bottom-1 left-6 sm:left-16 w-4 h-4 sm:w-6 sm:h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+        </svg>
+        <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-4 pointer-events-none absolute -top-2 right-2 sm:right-8 w-5 h-5 sm:w-8 sm:h-8 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+        </svg>
+        <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-5 pointer-events-none absolute top-1/3 right-12 sm:right-24 w-3.5 h-3.5 sm:w-5 sm:h-5 text-gold-champagne" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+        </svg>
+        <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-6 pointer-events-none absolute -bottom-1 right-6 sm:right-16 w-4 h-4 sm:w-6 sm:h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+        </svg>
+
+        <h1
+          id="landingTitle"
+          class="relative font-serif font-bold tracking-tight title-bling-shimmer leading-[1.04] w-full px-4 sm:px-8"
+          style="font-size: clamp(4.2rem, 11vw, 11rem); overflow-wrap: break-word;"
+        >
+          Artisan Jewellery Showcase
+        </h1>
+      </div>
+
+      <!-- Subtitle -->
+      <p
+        id="landingSubtitle"
+        class="mt-4 text-lg sm:text-2xl lg:text-3xl text-gold-ivory/85 font-light max-w-3xl mx-auto"
+      >
+        Unique handmade pieces crafted with care
+      </p>
+
+      <!-- Developer's Name in distinct script font -->
+      <p class="mt-3 font-script text-3xl sm:text-4xl lg:text-5xl text-gold-light/95 tracking-wide drop-shadow-[0_2px_12px_rgba(212,175,55,0.35)]">
+        Site developed by - Tamanna Prakash
+      </p>
+
+      <!-- Jewellery Stall Highlights -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-3xl mx-auto">
+        <span class="px-3 py-1 rounded-full text-[11px] sm:text-xs bg-obsidian-800/80 border border-gold/25 text-gold-champagne/90">Necklaces</span>
+        <span class="px-3 py-1 rounded-full text-[11px] sm:text-xs bg-obsidian-800/80 border border-gold/25 text-gold-champagne/90">Earrings</span>
+        <span class="px-3 py-1 rounded-full text-[11px] sm:text-xs bg-obsidian-800/80 border border-gold/25 text-gold-champagne/90">Radha Krishna Jewellery</span>
+        <span class="px-3 py-1 rounded-full text-[11px] sm:text-xs bg-obsidian-800/80 border border-gold/25 text-gold-champagne/90">Potli Bags</span>
+        <span class="px-3 py-1 rounded-full text-[11px] sm:text-xs bg-obsidian-800/80 border border-gold/25 text-gold-champagne/90">Bangles &amp; Payal</span>
+        <span class="px-3 py-1 rounded-full text-[11px] sm:text-xs bg-obsidian-800/80 border border-gold/25 text-gold-champagne/90">Hair Accessories</span>
+      </div>
+
+      <!-- Enter Prompt -->
+      <div class="mt-9 inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold/10 border border-gold/45 text-gold-light text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-[0_0_25px_rgba(212,175,55,0.2)] animate-pulse">
+        <span>Click Anywhere to Enter Showcase</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="header-shimmer-line shrink-0"></div>
+  </section>
+
+  <!-- Main Page Wrapper (Revealed with animation after clicking homepage) -->
+  <div id="mainPageWrapper" class="opacity-0">
+
+  <!-- Sticky Admin Toolbar (Visible only when Admin Mode is unlocked) -->
+  <div
+    id="adminToolbar"
+    class="hidden sticky top-0 z-40 border-b border-gold/30 bg-obsidian-950/95 backdrop-blur-md shadow-lg shadow-black/60"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-gold/15 text-gold-light border border-gold/35">
+          <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+          Admin Mode
+        </span>
+        <span id="adminSlotCounter" class="text-xs sm:text-sm font-medium text-gold-champagne">
+          Filled: 0 / 80 slots
+        </span>
+        <span id="storageBadge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-obsidian-800 text-gold-ivory/70 border border-white/10">
+          Local Storage
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btnAddNewSlot"
+          type="button"
+          class="btn-gold px-3 py-1.5 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Add New Slot
+        </button>
+
+        <button
+          id="btnEditStallInfo"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-obsidian-800 hover:bg-obsidian-700 text-gold-champagne border border-gold/25 transition cursor-pointer"
+        >
+          Edit Stall Info
+        </button>
+
+        <button
+          id="btnAdminSettings"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-obsidian-800 hover:bg-obsidian-700 text-gold-champagne border border-gold/25 transition cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Settings
+        </button>
+
+        <button
+          id="btnLockExit"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-950/40 hover:bg-red-900/50 text-red-200 border border-red-500/30 transition cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          Lock &amp; Exit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutique Header -->
+  <header class="relative border-b border-gold/15 bg-obsidian-950/70 backdrop-blur-sm">
+    <div class="header-shimmer-line"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-10 sm:pb-12 relative">
+      <!-- Discreet Top-Right Controls: Mobile View Toggle & Admin Edit -->
+      <div class="header-controls-bar flex justify-end items-center gap-2 mb-4 sm:mb-0 sm:absolute sm:top-6 sm:right-6">
+        <button
+          id="btnToggleMobileView"
+          type="button"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-gold-ivory/75 hover:text-gold-light bg-obsidian-800/80 hover:bg-obsidian-800 border border-gold/20 hover:border-gold/45 transition cursor-pointer"
+          title="Switch between Desktop and Mobile view"
+        >
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+          </svg>
+          <span id="mobileViewLabel">Mobile View</span>
+        </button>
+
+        <button
+          id="btnOpenAdminAuth"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-gold-ivory/75 hover:text-gold-light bg-obsidian-800/80 hover:bg-obsidian-800 border border-gold/20 hover:border-gold/45 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+          </svg>
+          <span id="adminBtnLabel">Admin Edit</span>
+        </button>
+      </div>
+
+      <!-- Centered Boutique Identity -->
+      <div class="text-center w-full mx-auto pt-2 sm:pt-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-800/90 border border-gold/30 mb-5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+          <span id="stallBadge" class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-gold-champagne">
+            KAUSHAL MELA • HANDCRAFTED COLLECTION
+          </span>
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+        </div>
+
+        <!-- Full-Width Stall Title with Blinging Sparkle Effects -->
+        <div class="relative w-full py-2">
+          <!-- Soft ambient gold aura behind title -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-10 top-1/2 -translate-y-1/2 h-24 sm:h-32 rounded-full bg-gold/10 blur-3xl"
+          ></div>
+
+          <!-- Twinkling Diamond Sparkles around title -->
+          <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-1 pointer-events-none absolute -top-2 left-2 sm:left-8 w-5 h-5 sm:w-7 sm:h-7 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+          </svg>
+          <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-2 pointer-events-none absolute top-1/4 left-12 sm:left-24 w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-champagne" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+          </svg>
+          <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-3 pointer-events-none absolute -bottom-1 left-6 sm:left-16 w-4 h-4 sm:w-5 sm:h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+          </svg>
+          <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-4 pointer-events-none absolute -top-2 right-2 sm:right-8 w-5 h-5 sm:w-7 sm:h-7 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+          </svg>
+          <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-5 pointer-events-none absolute top-1/3 right-12 sm:right-24 w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-champagne" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+          </svg>
+          <svg aria-hidden="true" class="sparkle-twinkle sparkle-delay-6 pointer-events-none absolute -bottom-1 right-6 sm:right-16 w-4 h-4 sm:w-5 sm:h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
+          </svg>
+
+          <h1
+            id="stallTitle"
+            class="relative font-serif font-bold tracking-tight title-bling-shimmer leading-[1.04] w-full px-4 sm:px-8"
+            style="font-size: clamp(5rem, 12.4vw, 12.5rem); overflow-wrap: break-word;"
+          >
+            Artisan Jewellery Showcase
+          </h1>
+        </div>
+
+        <p
+          id="stallSubtitle"
+          class="mt-4 text-lg sm:text-2xl lg:text-3xl text-gold-ivory/80 font-light max-w-3xl mx-auto"
+        >
+          Unique handmade pieces crafted with care
+        </p>
+
+        <!-- Developer Name in distinct Great Vibes script font -->
+        <p class="mt-3 font-script text-3xl sm:text-4xl lg:text-5xl text-gold-light/95 tracking-wide drop-shadow-[0_2px_12px_rgba(212,175,55,0.3)]">
+          Site developed by - Tamanna Prakash
+        </p>
+
+        <!-- Ornamental divider -->
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold/50"></span>
+          <svg class="w-4 h-4 text-gold/80" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+          <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold/50"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Filter & Search Bar -->
+    <section aria-label="Filter and Search" class="mb-7 space-y-4">
+      <div class="filter-bar-row flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Category Pills -->
+        <div
+          id="categoryPills"
+          class="flex items-center gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1 lg:pb-0"
+          role="tablist"
+          aria-label="Jewellery categories"
+        >
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Real-time Search Input -->
+        <div class="filter-bar-search relative w-full lg:w-80 shrink-0">
+          <svg
+            class="w-4 h-4 text-gold/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search piece, artisan, or Slot #12..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-obsidian-850 border border-gold/25 focus:border-gold-light focus:outline-none focus:ring-1 focus:ring-gold/40 text-sm text-gold-ivory placeholder:text-gold-ivory/40 transition"
+          />
+          <button
+            id="btnClearSearch"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-gold-ivory/50 hover:text-gold-light transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Result Meta -->
+      <div class="flex items-center justify-between text-xs text-gold-ivory/55">
+        <span id="gallerySummary">Showing 80 slots</span>
+        <span class="hidden sm:inline">Click any piece to view full details</span>
+      </div>
+    </section>
+
+    <!-- 80-Slot Clickable Lookbook Gallery Grid -->
+    <section aria-label="Jewellery Lookbook Grid">
+      <div
+        id="galleryGrid"
+        class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
+      >
+        <!-- Cards rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search/Filter State -->
+      <div
+        id="emptyState"
+        class="hidden text-center py-16 px-4 rounded-2xl bg-obsidian-800/40 border border-gold/15"
+      >
+        <div class="w-12 h-12 rounded-full bg-obsidian-800 border border-gold/25 flex items-center justify-center mx-auto mb-3 text-gold">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl text-gold-champagne">No matching pieces found</h3>
+        <p class="mt-1 text-sm text-gold-ivory/60">Try clearing your search or switching to another category.</p>
+        <button
+          id="btnResetFilters"
+          type="button"
+          class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gold-light border border-gold/30 transition cursor-pointer"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-14 border-t border-gold/15 py-6 px-4 text-center text-sm text-gold-ivory/55 space-y-1.5">
+    <p>Artisan Jewellery Showcase &bull; Handcrafted Boutique Lookbook</p>
+    <p>
+      Site developed by - <span class="text-gold-champagne font-semibold tracking-wide">Tamanna Prakash</span>
+    </p>
+  </footer>
+  </div><!-- End #mainPageWrapper -->
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Full-Screen Jewellery Detail Page -->
+  <div
+    id="spotlightModal"
+    class="hidden fixed inset-0 z-50 bg-obsidian-950 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="spotlightTitle"
+  >
+    <div class="header-shimmer-line"></div>
+
+    <!-- Sticky Full-Screen Top Bar -->
+    <div class="sticky top-0 z-20 border-b border-gold/15 bg-obsidian-950/90 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+        <button
+          id="btnCloseSpotlight"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-champagne border border-gold/25 hover:border-gold/50 text-xs sm:text-sm font-medium transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Back to Showcase</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- Quick Edit This Slot (Admin Only) -->
+          <button
+            id="btnSpotlightEdit"
+            type="button"
+            class="hidden btn-gold py-2 px-3.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+            </svg>
+            <span>Edit This Slot</span>
+          </button>
+
+          <!-- Desktop Prev / Next -->
+          <div class="hidden sm:flex items-center gap-1.5">
+            <button
+              id="btnSpotlightPrevDesktop"
+              type="button"
+              aria-label="Previous piece"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-light border border-gold/25 hover:border-gold-light text-xs font-medium transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+              Prev
+            </button>
+            <button
+              id="btnSpotlightNextDesktop"
+              type="button"
+              aria-label="Next piece"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-light border border-gold/25 hover:border-gold-light text-xs font-medium transition cursor-pointer"
+            >
+              Next
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Detail Content -->
+    <div
+      id="spotlightCard"
+      class="animate-modal-in max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-10 min-h-[calc(100vh-66px)] flex items-center"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+        <!-- Left Column: Large Photo or Velvet Frame -->
+        <div class="lg:col-span-6 relative aspect-square rounded-2xl bg-obsidian-900 border border-gold/25 shadow-2xl shadow-black/80 flex items-center justify-center overflow-hidden">
+          <img
+            id="spotlightImage"
+            src=""
+            alt=""
+            class="hidden w-full h-full object-cover"
+          />
+          <div id="spotlightPlaceholder" class="velvet-frame w-full h-full flex flex-col items-center justify-center p-8 text-center">
+            <div class="w-20 h-20 rounded-full border border-gold/30 bg-obsidian-800/60 flex items-center justify-center mb-4 text-gold/70">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+            </div>
+            <p class="font-serif text-xl sm:text-2xl text-gold-champagne/80">Handcrafted Piece Coming Soon</p>
+            <p class="text-xs sm:text-sm text-gold-ivory/45 mt-1.5">Check back soon for photography &amp; details</p>
+          </div>
+
+          <!-- Floating Slot # Badge -->
+          <span
+            id="spotlightSlotBadge"
+            class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-obsidian-950/85 text-gold-light border border-gold/35 backdrop-blur-sm"
+          >
+            Slot #1
+          </span>
+        </div>
+
+        <!-- Right Column: Full Details -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+          <div>
+            <!-- Category & Status -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span
+                id="spotlightCategory"
+                class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian-800 text-gold-champagne border border-gold/25"
+              >
+                Other
+              </span>
+              <span id="spotlightStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold">
+                Available
+              </span>
+            </div>
+
+            <!-- Title & Price -->
+            <h2
+              id="spotlightTitle"
+              class="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-gold-champagne leading-tight"
+            >
+              Piece Title
+            </h2>
+
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="spotlightPrice" class="font-serif text-3xl sm:text-4xl font-bold text-gold-foil">
+                Price TBA
+              </span>
+            </div>
+
+            <!-- Handcrafted By Artisan Box -->
+            <div class="mt-6 p-4 rounded-2xl bg-obsidian-800/90 border border-gold/25 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-gold/80 font-semibold">Handcrafted By</p>
+                <p id="spotlightArtisan" class="text-base font-medium text-gold-ivory">Artisan TBA</p>
+              </div>
+            </div>
+
+            <!-- About This Piece -->
+            <div class="mt-6">
+              <h3 class="text-xs uppercase tracking-[0.16em] text-gold/80 font-semibold mb-2">
+                About This Piece
+              </h3>
+              <p id="spotlightDescription" class="text-sm sm:text-base text-gold-ivory/85 leading-relaxed whitespace-pre-line">
+                Details for this handcrafted piece will be added shortly.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Navigation -->
+          <div class="pt-5 border-t border-gold/15 space-y-3">
+            <!-- Mobile Prev / Next Footer Buttons -->
+            <div id="spotlightMobileNav" class="flex sm:hidden items-center justify-between gap-3">
+              <button
+                id="btnSpotlightPrevMobile"
+                type="button"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-champagne border border-gold/25 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+                Previous
+              </button>
+              <button
+                id="btnSpotlightNextMobile"
+                type="button"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-champagne border border-gold/25 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                Next
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="hidden sm:block text-xs text-gold-ivory/45">
+              Tip: Use &larr; / &rarr; arrow keys to browse pieces &bull; Esc to return to showcase
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Admin Passcode Modal -->
+  <div
+    id="passcodeModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div id="passcodeBox" class="animate-modal-in w-full max-w-sm rounded-2xl bg-obsidian-800 border border-gold/30 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-xl font-bold text-gold-champagne">Admin Unlock</h2>
+        <button
+          type="button"
+          data-close-modal="passcodeModal"
+          class="p-1.5 rounded-full text-gold-ivory/60 hover:text-gold-light cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-gold-ivory/70 mb-4">
+        Enter the stall passcode to add, edit, or organize jewellery slots.
+      </p>
+      <form id="passcodeForm" class="space-y-4">
+        <div>
+          <input
+            id="passcodeInput"
+            type="password"
+            inputmode="numeric"
+            placeholder="Enter passcode (default: 2026)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-gold/25 focus:border-gold-light focus:outline-none text-sm text-gold-ivory tracking-widest"
+            required
+          />
+          <p id="passcodeError" class="hidden mt-1.5 text-xs text-red-400">Incorrect passcode. Please try again.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            data-close-modal="passcodeModal"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-obsidian-850 text-gold-ivory/75 border border-white/10 hover:border-gold/25 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs cursor-pointer">
+            Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Slot Editor Modal -->
+  <div
+    id="slotEditorModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="animate-modal-in w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-obsidian-800 border border-gold/30 p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-gold/15">
+        <div>
+          <span id="editorSlotLabel" class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Slot #1</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-champagne">Edit Jewellery Piece</h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal="slotEditorModal"
+          class="p-2 rounded-full bg-obsidian-850 text-gold-ivory/70 hover:text-gold-light border border-gold/20 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="slotEditorForm" class="mt-5 space-y-5">
+        <!-- Photo Upload + Preview -->
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 items-start">
+          <div class="sm:col-span-2">
+            <div
+              id="dropZone"
+              class="relative aspect-square rounded-xl border-2 border-dashed border-gold/30 hover:border-gold-light bg-obsidian-850 flex flex-col items-center justify-center p-3 text-center cursor-pointer transition overflow-hidden"
+            >
+              <img id="editorImagePreview" src="" alt="Preview" class="hidden absolute inset-0 w-full h-full object-cover" />
+              <div id="dropZonePrompt" class="space-y-1.5 pointer-events-none">
+                <svg class="w-7 h-7 mx-auto text-gold/80" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <p class="text-xs font-medium text-gold-champagne">Drop photo or click</p>
+                <p class="text-[10px] text-gold-ivory/50">Auto-compressed (max 800px)</p>
+              </div>
+              <input id="editorFileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+            <button
+              id="btnRemovePhoto"
+              type="button"
+              class="hidden mt-2 w-full py-1.5 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/50 text-red-200 border border-red-500/25 transition cursor-pointer"
+            >
+              Remove Photo
+            </button>
+          </div>
+
+          <div class="sm:col-span-3 space-y-3">
+            <div>
+              <label for="editorImageUrl" class="block text-xs font-medium text-gold-champagne mb-1">
+                Or paste Image URL
+              </label>
+              <input
+                id="editorImageUrl"
+                type="url"
+                placeholder="https://example.com/photo.jpg"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory placeholder:text-gold-ivory/35"
+              />
+            </div>
+
+            <div>
+              <label for="editorName" class="block text-xs font-medium text-gold-champagne mb-1">
+                Piece Name
+              </label>
+              <input
+                id="editorName"
+                type="text"
+                placeholder="e.g., Golden Peacock Jhumkas"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory placeholder:text-gold-ivory/35"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="editorCategory" class="block text-xs font-medium text-gold-champagne mb-1">
+                  Category
+                </label>
+                <select
+                  id="editorCategory"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory"
+                >
+                  <option value="Necklace">Necklace</option>
+                  <option value="Earrings">Earrings</option>
+                  <option value="Bracelets">Bracelets</option>
+                  <option value="Radha Krishna Jewellery">Radha Krishna Jewellery</option>
+                  <option value="Potli Bags">Potli Bags</option>
+                  <option value="Bangles">Bangles</option>
+                  <option value="Pearl Beaded Necklace">Pearl Beaded Necklace</option>
+                  <option value="Payal">Payal</option>
+                  <option value="Hair Accessories">Hair Accessories</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="editorStatus" class="block text-xs font-medium text-gold-champagne mb-1">
+                  Status
+                </label>
+                <select
+                  id="editorStatus"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory"
+                >
+                  <option value="Available">Available</option>
+                  <option value="Coming Soon">Coming Soon</option>
+                  <option value="Sold Out">Sold Out</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artisan & Price -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="editorArtisan" class="block text-xs font-medium text-gold-champagne mb-1">
+              Made By (Artisan)
+            </label>
+            <input
+              id="editorArtisan"
+              type="text"
+              placeholder="e.g., Ananya Sharma (Class X-B)"
+              class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory placeholder:text-gold-ivory/35"
+            />
+          </div>
+
+          <div>
+            <label for="editorPrice" class="block text-xs font-medium text-gold-champagne mb-1">
+              Price (₹)
+            </label>
+            <input
+              id="editorPrice"
+              type="text"
+              inputmode="numeric"
+              placeholder="e.g., 450 (leave blank for TBA)"
+              class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory placeholder:text-gold-ivory/35"
+            />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="editorDescription" class="block text-xs font-medium text-gold-champagne mb-1">
+            Description
+          </label>
+          <textarea
+            id="editorDescription"
+            rows="3"
+            placeholder="Describe materials, craft technique, dimensions, or story behind this piece..."
+            class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/20 focus:border-gold-light focus:outline-none text-sm text-gold-ivory placeholder:text-gold-ivory/35 resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-gold/15">
+          <button
+            type="button"
+            data-close-modal="slotEditorModal"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-850 text-gold-ivory/75 border border-white/10 hover:border-gold/25 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+            Save Piece
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Edit Stall Info Modal -->
+  <div
+    id="stallInfoModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="animate-modal-in w-full max-w-md rounded-2xl bg-obsidian-800 border border-gold/30 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-xl font-bold text-gold-champagne">Edit Stall Info</h2>
+        <button
+          type="button"
+          data-close-modal="stallInfoModal"
+          class="p-1.5 rounded-full text-gold-ivory/60 hover:text-gold-light cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="stallInfoForm" class="space-y-4">
+        <div>
+          <label for="inputStallBadge" class="block text-xs font-medium text-gold-champagne mb-1">Top Badge</label>
+          <input
+            id="inputStallBadge"
+            type="text"
+            class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/25 focus:border-gold-light focus:outline-none text-sm text-gold-ivory"
+            required
+          />
+        </div>
+        <div>
+          <label for="inputStallTitle" class="block text-xs font-medium text-gold-champagne mb-1">Stall Title</label>
+          <input
+            id="inputStallTitle"
+            type="text"
+            class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/25 focus:border-gold-light focus:outline-none text-sm text-gold-ivory"
+            required
+          />
+        </div>
+        <div>
+          <label for="inputStallSubtitle" class="block text-xs font-medium text-gold-champagne mb-1">Subtitle</label>
+          <input
+            id="inputStallSubtitle"
+            type="text"
+            class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/25 focus:border-gold-light focus:outline-none text-sm text-gold-ivory"
+            required
+          />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            data-close-modal="stallInfoModal"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-obsidian-850 text-gold-ivory/75 border border-white/10 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs cursor-pointer">
+            Update Info
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Admin Settings Modal -->
+  <div
+    id="settingsModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="animate-modal-in w-full max-w-md rounded-2xl bg-obsidian-800 border border-gold/30 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-xl font-bold text-gold-champagne">Stall Settings</h2>
+        <button
+          type="button"
+          data-close-modal="settingsModal"
+          class="p-1.5 rounded-full text-gold-ivory/60 hover:text-gold-light cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="settingsForm" class="space-y-5">
+        <label class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-obsidian-850 border border-gold/20 cursor-pointer">
+          <div>
+            <p class="text-sm font-medium text-gold-champagne">Show empty slots to visitors</p>
+            <p class="text-xs text-gold-ivory/55 mt-0.5">
+              When off, visitors only see filled jewellery slots (admins always see all slots).
+            </p>
+          </div>
+          <input
+            id="toggleShowEmpty"
+            type="checkbox"
+            class="mt-1 h-4 w-4 accent-amber-400 rounded cursor-pointer"
+          />
+        </label>
+
+        <div>
+          <label for="inputNewPasscode" class="block text-xs font-medium text-gold-champagne mb-1">
+            Change Admin Passcode (leave blank to keep current)
+          </label>
+          <input
+            id="inputNewPasscode"
+            type="password"
+            placeholder="Enter new passcode"
+            class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-gold/25 focus:border-gold-light focus:outline-none text-sm text-gold-ivory"
+          />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            data-close-modal="settingsModal"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-obsidian-850 text-gold-ivory/75 border border-white/10 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs cursor-pointer">
+            Save Settings
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Delete Confirmation Modal -->
+  <div
+    id="deleteModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="animate-modal-in w-full max-w-sm rounded-2xl bg-obsidian-800 border border-red-500/35 p-6 shadow-2xl">
+      <h2 class="font-serif text-xl font-bold text-gold-champagne">Delete Slot?</h2>
+      <p id="deleteConfirmText" class="mt-2 text-sm text-gold-ivory/75">
+        Are you sure you want to remove this slot? This action cannot be undone.
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button
+          type="button"
+          data-close-modal="deleteModal"
+          class="px-4 py-2 rounded-xl text-xs font-medium bg-obsidian-850 text-gold-ivory/75 border border-white/10 cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          id="btnConfirmDelete"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition cursor-pointer"
+        >
+          Delete Slot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    /**
+     * Optional Firebase Configuration
+     * Paste your Firebase project config object below to enable real-time cloud sync via Firestore (v11).
+     * When left empty/null, the app seamlessly uses localStorage + in-memory persistence.
+     */
+    const FIREBASE_CONFIG = window.__FIREBASE_CONFIG__ || null;
+
+    const CATEGORIES = [
+      'All',
+      'Necklace',
+      'Earrings',
+      'Bracelets',
+      'Radha Krishna Jewellery',
+      'Potli Bags',
+      'Bangles',
+      'Pearl Beaded Necklace',
+      'Payal',
+      'Hair Accessories',
+    ];
+    const DEFAULT_SLOT_COUNT = 80;
+    const LOCAL_STORAGE_KEY = 'artisan_jewellery_showcase_v1';
+
+    const defaultConfig = {
+      badge: 'KAUSHAL MELA • HANDCRAFTED COLLECTION',
+      title: 'Artisan Jewellery Showcase',
+      subtitle: 'Unique handmade pieces crafted with care',
+      showEmptyToVisitors: true,
+      passcode: '2026',
+    };
+
+    // Application State
+    let state = {
+      config: { ...defaultConfig },
+      slots: [],
+      isAdmin: false,
+      activeCategory: 'All',
+      searchQuery: '',
+      spotlightSlotId: null,
+      editingSlotId: null,
+      deletingSlotId: null,
+      pendingImageData: '',
+      usingFirebase: false,
+    };
+
+    // Firebase runtime handles
+    let db = null;
+    let fs = null; // Firestore module functions
+
+    // -------------------- Helpers --------------------
+    function createEmptySlot(slotNumber) {
+      return {
+        id: `slot-${slotNumber}`,
+        slotNumber,
+        name: '',
+        category: 'Earrings',
+        artisan: '',
+        price: '',
+        status: 'Coming Soon',
+        description: '',
+        image: '',
+        updatedAt: Date.now(),
+      };
+    }
+
+    function isSlotFilled(slot) {
+      return Boolean(
+        (slot.name && slot.name.trim()) ||
+        (slot.image && slot.image.trim()) ||
+        (slot.artisan && slot.artisan.trim()) ||
+        (slot.price !== undefined && slot.price !== null && String(slot.price).trim() !== '') ||
+        (slot.description && slot.description.trim())
+      );
+    }
+
+    function formatPrice(price) {
+      const raw = String(price ?? '').trim();
+      if (!raw) return 'Price TBA';
+      const cleaned = raw.replace(/^₹\s*/, '');
+      const num = Number(cleaned.replace(/,/g, ''));
+      if (!Number.isNaN(num) && cleaned !== '') {
+        return `₹${num.toLocaleString('en-IN')}`;
+      }
+      return `₹${cleaned}`;
+    }
+
+    function getStatusBadgeClasses(status) {
+      if (status === 'Available') {
+        return 'bg-gradient-to-r from-[#F0D78C] via-[#D4AF37] to-[#B5891C] text-[#070709] font-semibold shadow-sm';
+      }
+      if (status === 'Sold Out') {
+        return 'bg-obsidian-950/90 text-gold-ivory/55 border border-white/15 font-medium';
+      }
+      // Coming Soon
+      return 'bg-[#2A2112]/90 text-gold-light border border-gold/35 font-medium';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors =
+        type === 'error'
+          ? 'bg-red-950/95 border-red-500/40 text-red-100'
+          : type === 'info'
+          ? 'bg-obsidian-800/95 border-gold/35 text-gold-champagne'
+          : 'bg-obsidian-800/95 border-gold/50 text-gold-light';
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+      toast.innerHTML = `
+        <span class="w-1.5 h-1.5 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-gold-light'}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // -------------------- Storage & Firebase --------------------
+    function saveLocal() {
+      try {
+        localStorage.setItem(
+          LOCAL_STORAGE_KEY,
+          JSON.stringify({
+            config: state.config,
+            slots: state.slots,
+          })
+        );
+      } catch (e) {
+        // In-memory fallback remains active if localStorage is unavailable or full
+      }
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.config) state.config = { ...defaultConfig, ...parsed.config };
+          if (Array.isArray(parsed.slots)) state.slots = parsed.slots;
+        }
+      } catch (e) {
+        // Fallback to fresh in-memory state
+      }
+      ensureMinimumSlots();
+    }
+
+    async function ensureMinimumSlots() {
+      const existingNumbers = new Set(state.slots.map((s) => Number(s.slotNumber)));
+      const added = [];
+      for (let i = 1; i <= DEFAULT_SLOT_COUNT; i++) {
+        if (!existingNumbers.has(i)) {
+          const newSlot = createEmptySlot(i);
+          state.slots.push(newSlot);
+          added.push(newSlot);
+        }
+      }
+      state.slots.sort((a, b) => a.slotNumber - b.slotNumber);
+
+      if (added.length > 0) {
+        saveLocal();
+        if (state.usingFirebase && db && fs) {
+          for (const slot of added) {
+            await fs.setDoc(fs.doc(db, 'slots', slot.id), slot);
+          }
+        }
+      }
+    }
+
+    async function persistConfig(newConfig) {
+      state.config = { ...state.config, ...newConfig };
+      saveLocal();
+      if (state.usingFirebase && db && fs) {
+        await fs.setDoc(fs.doc(db, 'stall', 'config'), state.config, { merge: true });
+      }
+    }
+
+    async function persistSlot(slot) {
+      const idx = state.slots.findIndex((s) => s.id === slot.id);
+      if (idx >= 0) {
+        state.slots[idx] = slot;
+      } else {
+        state.slots.push(slot);
+        state.slots.sort((a, b) => a.slotNumber - b.slotNumber);
+      }
+      saveLocal();
+      if (state.usingFirebase && db && fs) {
+        await fs.setDoc(fs.doc(db, 'slots', slot.id), slot, { merge: true });
+      }
+    }
+
+    async function removeSlot(slotId) {
+      state.slots = state.slots.filter((s) => s.id !== slotId);
+      saveLocal();
+      if (state.usingFirebase && db && fs) {
+        await fs.deleteDoc(fs.doc(db, 'slots', slotId));
+      }
+    }
+
+    async function initDataLayer() {
+      loadLocal();
+      renderAll();
+
+      if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey) {
+        return;
+      }
+
+      try {
+        const [{ initializeApp }, authMod, firestoreMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js'),
+        ]);
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = authMod.getAuth(app);
+        // Authenticate first before querying Firestore
+        await authMod.signInAnonymously(auth);
+
+        db = firestoreMod.getFirestore(app);
+        fs = firestoreMod;
+        state.usingFirebase = true;
+
+        const badge = document.getElementById('storageBadge');
+        if (badge) badge.textContent = 'Cloud Sync (Firestore)';
+
+        // Listen to stall config
+        fs.onSnapshot(fs.doc(db, 'stall', 'config'), async (snap) => {
+          if (snap.exists()) {
+            state.config = { ...defaultConfig, ...snap.data() };
+            saveLocal();
+            renderHeader();
+          } else {
+            await fs.setDoc(fs.doc(db, 'stall', 'config'), state.config);
+          }
+        });
+
+        // Listen to slots collection
+        fs.onSnapshot(fs.collection(db, 'slots'), async (snapshot) => {
+          if (snapshot.empty) {
+            await ensureMinimumSlots();
+          } else {
+            state.slots = snapshot.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => a.slotNumber - b.slotNumber);
+            await ensureMinimumSlots();
+          }
+          saveLocal();
+          renderAll();
+        });
+      } catch (err) {
+        console.warn('Firebase unavailable, using local fallback:', err);
+        state.usingFirebase = false;
+      }
+    }
+
+    // -------------------- Filtering --------------------
+    function getFilteredSlots() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const slotNumMatch = q.match(/^(?:slot\s*#?\s*|#)(\d+)$/i);
+      const numericOnly = /^\d+$/.test(q) ? q : null;
+
+      return state.slots.filter((slot) => {
+        // Empty slot visibility rule for visitors
+        if (!state.isAdmin && !state.config.showEmptyToVisitors && !isSlotFilled(slot)) {
+          return false;
+        }
+
+        // Category filter
+        if (state.activeCategory !== 'All' && slot.category !== state.activeCategory) {
+          return false;
+        }
+
+        // Search filter
+        if (q) {
+          const slotStr = String(slot.slotNumber);
+          if (slotNumMatch) {
+            return slotStr === slotNumMatch[1];
+          }
+          const matchesSlotNum = numericOnly ? slotStr.includes(numericOnly) : `slot #${slotStr}`.includes(q);
+          const matchesText =
+            (slot.name || '').toLowerCase().includes(q) ||
+            (slot.artisan || '').toLowerCase().includes(q) ||
+            (slot.description || '').toLowerCase().includes(q) ||
+            (slot.category || '').toLowerCase().includes(q);
+          return matchesSlotNum || matchesText;
+        }
+
+        return true;
+      });
+    }
+
+    // -------------------- Rendering --------------------
+    function renderHeader() {
+      document.getElementById('stallBadge').textContent = state.config.badge;
+      document.getElementById('stallTitle').textContent = state.config.title;
+      document.getElementById('stallSubtitle').textContent = state.config.subtitle;
+      const landingBadge = document.getElementById('landingBadge');
+      const landingTitle = document.getElementById('landingTitle');
+      const landingSubtitle = document.getElementById('landingSubtitle');
+      if (landingBadge) landingBadge.textContent = state.config.badge;
+      if (landingTitle) landingTitle.textContent = state.config.title;
+      if (landingSubtitle) landingSubtitle.textContent = state.config.subtitle;
+    }
+
+    function renderAdminToolbar() {
+      const toolbar = document.getElementById('adminToolbar');
+      const openAuthBtn = document.getElementById('btnOpenAdminAuth');
+      const filledCount = state.slots.filter(isSlotFilled).length;
+      const totalCount = state.slots.length;
+
+      document.getElementById('adminSlotCounter').textContent = `Filled: ${filledCount} / ${totalCount} slots`;
+
+      if (state.isAdmin) {
+        toolbar.classList.remove('hidden');
+        openAuthBtn.classList.add('hidden');
+      } else {
+        toolbar.classList.add('hidden');
+        openAuthBtn.classList.remove('hidden');
+      }
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat;
+        const classes = active
+          ? 'btn-gold shadow-md'
+          : 'bg-obsidian-800/80 hover:bg-obsidian-700 text-gold-ivory/80 hover:text-gold-champagne border border-gold/20';
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap transition cursor-pointer ${classes}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.category;
+          renderCategoryPills();
+          renderGallery();
+        });
+      });
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const emptyState = document.getElementById('emptyState');
+      const summary = document.getElementById('gallerySummary');
+      const filtered = getFilteredSlots();
+
+      summary.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'piece' : 'pieces'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((slot) => {
+          const filled = isSlotFilled(slot);
+          const displayName = slot.name?.trim() || (filled ? 'Handcrafted Piece' : `Slot #${slot.slotNumber}`);
+          const displayPrice = formatPrice(slot.price);
+          const statusClass = getStatusBadgeClasses(slot.status);
+
+          return `
+            <article
+              data-slot-id="${escapeHtml(slot.id)}"
+              class="jewel-card group rounded-2xl overflow-hidden flex flex-col cursor-pointer relative"
+            >
+              <!-- Square Photo / Placeholder -->
+              <div class="relative aspect-square overflow-hidden bg-obsidian-950">
+                ${
+                  slot.image
+                    ? `<img
+                        src="${escapeHtml(slot.image)}"
+                        alt="${escapeHtml(displayName)}"
+                        loading="lazy"
+                        class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                      />`
+                    : `<div class="velvet-frame w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                        <span class="font-serif text-2xl sm:text-3xl text-gold/75 tracking-wide">Slot #${slot.slotNumber}</span>
+                        <span class="mt-1.5 text-xs uppercase tracking-[0.22em] text-gold-ivory/40">Upcoming Piece</span>
+                      </div>`
+                }
+
+                <!-- Compact Status Badge -->
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs tracking-wide ${statusClass}">
+                  ${escapeHtml(slot.status || 'Coming Soon')}
+                </span>
+
+                <!-- Hover View Details Expand Pill -->
+                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none">
+                  <span class="px-4 py-2 rounded-full bg-obsidian-950/90 border border-gold/45 text-gold-champagne text-xs sm:text-sm font-medium inline-flex items-center gap-2 shadow-lg">
+                    <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                    </svg>
+                    View Details
+                  </span>
+                </div>
+              </div>
+
+              <!-- Minimal Footer: Piece Name, Price in ₹, Category -->
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-2.5">
+                <h3 class="font-serif text-lg sm:text-2xl font-semibold text-gold-champagne truncate" title="${escapeHtml(displayName)}">
+                  ${escapeHtml(displayName)}
+                </h3>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-base sm:text-xl font-semibold ${slot.price ? 'text-gold-foil' : 'text-gold-ivory/45'}">
+                    ${escapeHtml(displayPrice)}
+                  </span>
+                  <span class="text-xs uppercase tracking-wider text-gold-ivory/60 truncate">
+                    ${escapeHtml(slot.category || 'Other')}
+                  </span>
+                </div>
+
+                ${
+                  state.isAdmin
+                    ? `<div class="pt-2 mt-1 border-t border-gold/15 flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-admin-edit="${escapeHtml(slot.id)}"
+                          class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-gold/15 hover:bg-gold/25 text-gold-light border border-gold/30 transition cursor-pointer"
+                        >
+                          ${filled ? 'Edit' : '+ Fill Slot'}
+                        </button>
+                        <button
+                          type="button"
+                          data-admin-delete="${escapeHtml(slot.id)}"
+                          aria-label="Delete Slot #${slot.slotNumber}"
+                          class="p-1.5 rounded-lg text-red-300/80 hover:text-red-200 bg-red-950/30 hover:bg-red-900/50 border border-red-500/25 transition cursor-pointer"
+                        >
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                          </svg>
+                        </button>
+                      </div>`
+                    : ''
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach card click listeners
+      grid.querySelectorAll('article[data-slot-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          openSpotlight(card.dataset.slotId);
+        });
+      });
+
+      // Attach admin edit/delete listeners (stop propagation)
+      grid.querySelectorAll('button[data-admin-edit]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSlotEditor(btn.dataset.adminEdit);
+        });
+      });
+
+      grid.querySelectorAll('button[data-admin-delete]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDeleteConfirm(btn.dataset.adminDelete);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderAdminToolbar();
+      renderCategoryPills();
+      renderGallery();
+      if (state.spotlightSlotId) {
+        const current = state.slots.find((s) => s.id === state.spotlightSlotId);
+        if (current) populateSpotlight(current);
+      }
+    }
+
+    // -------------------- Spotlight Modal --------------------
+    function populateSpotlight(slot) {
+      const filled = isSlotFilled(slot);
+      const img = document.getElementById('spotlightImage');
+      const placeholder = document.getElementById('spotlightPlaceholder');
+
+      if (slot.image) {
+        img.src = slot.image;
+        img.alt = slot.name || `Slot #${slot.slotNumber}`;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+
+      document.getElementById('spotlightSlotBadge').textContent = `Slot #${slot.slotNumber}`;
+      document.getElementById('spotlightCategory').textContent = slot.category || 'Other';
+
+      const statusBadge = document.getElementById('spotlightStatusBadge');
+      statusBadge.textContent = slot.status || 'Coming Soon';
+      statusBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] ${getStatusBadgeClasses(slot.status)}`;
+
+      document.getElementById('spotlightTitle').textContent =
+        slot.name?.trim() || (filled ? 'Handcrafted Piece' : `Slot #${slot.slotNumber} — Upcoming`);
+      document.getElementById('spotlightPrice').textContent = formatPrice(slot.price);
+      document.getElementById('spotlightArtisan').textContent = slot.artisan?.trim() || 'Artisan TBA';
+      document.getElementById('spotlightDescription').textContent =
+        slot.description?.trim() || 'Details for this handcrafted piece will be added shortly.';
+
+      const editBtn = document.getElementById('btnSpotlightEdit');
+      if (state.isAdmin) {
+        editBtn.classList.remove('hidden');
+      } else {
+        editBtn.classList.add('hidden');
+      }
+    }
+
+    function openSpotlight(slotId) {
+      const slot = state.slots.find((s) => s.id === slotId);
+      if (!slot) return;
+      state.spotlightSlotId = slotId;
+      populateSpotlight(slot);
+      const modal = document.getElementById('spotlightModal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSpotlight() {
+      state.spotlightSlotId = null;
+      document.getElementById('spotlightModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function navigateSpotlight(direction) {
+      if (!state.spotlightSlotId) return;
+      const list = getFilteredSlots();
+      if (list.length === 0) return;
+      const idx = list.findIndex((s) => s.id === state.spotlightSlotId);
+      const nextIdx = idx === -1 ? 0 : (idx + direction + list.length) % list.length;
+      const nextSlot = list[nextIdx];
+      state.spotlightSlotId = nextSlot.id;
+      populateSpotlight(nextSlot);
+      document.getElementById('spotlightModal').scrollTop = 0;
+    }
+
+    // -------------------- Admin Auth & Modals --------------------
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (!state.spotlightSlotId) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    // Passcode Unlock
+    document.getElementById('btnOpenAdminAuth').addEventListener('click', () => {
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('passcodeError').classList.add('hidden');
+      openModal('passcodeModal');
+      setTimeout(() => document.getElementById('passcodeInput').focus(), 50);
+    });
+
+    document.getElementById('passcodeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('passcodeInput').value.trim();
+      if (entered === state.config.passcode) {
+        state.isAdmin = true;
+        closeModal('passcodeModal');
+        renderAll();
+        showToast('Admin Edit Mode unlocked');
+      } else {
+        document.getElementById('passcodeError').classList.remove('hidden');
+        const box = document.getElementById('passcodeBox');
+        box.classList.remove('animate-shake');
+        void box.offsetWidth;
+        box.classList.add('animate-shake');
+      }
+    });
+
+    document.getElementById('btnLockExit').addEventListener('click', () => {
+      state.isAdmin = false;
+      renderAll();
+      showToast('Admin Mode locked', 'info');
+    });
+
+    // Add New Slot
+    document.getElementById('btnAddNewSlot').addEventListener('click', async () => {
+      const maxNum = state.slots.reduce((max, s) => Math.max(max, Number(s.slotNumber) || 0), 0);
+      const newSlot = createEmptySlot(maxNum + 1);
+      await persistSlot(newSlot);
+      renderAll();
+      showToast(`Added Slot #${newSlot.slotNumber}`);
+      openSlotEditor(newSlot.id);
+    });
+
+    // Edit Stall Info
+    document.getElementById('btnEditStallInfo').addEventListener('click', () => {
+      document.getElementById('inputStallBadge').value = state.config.badge;
+      document.getElementById('inputStallTitle').value = state.config.title;
+      document.getElementById('inputStallSubtitle').value = state.config.subtitle;
+      openModal('stallInfoModal');
+    });
+
+    document.getElementById('stallInfoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await persistConfig({
+        badge: document.getElementById('inputStallBadge').value.trim(),
+        title: document.getElementById('inputStallTitle').value.trim(),
+        subtitle: document.getElementById('inputStallSubtitle').value.trim(),
+      });
+      closeModal('stallInfoModal');
+      renderHeader();
+      showToast('Stall info updated');
+    });
+
+    // Settings
+    document.getElementById('btnAdminSettings').addEventListener('click', () => {
+      document.getElementById('toggleShowEmpty').checked = Boolean(state.config.showEmptyToVisitors);
+      document.getElementById('inputNewPasscode').value = '';
+      openModal('settingsModal');
+    });
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPass = document.getElementById('inputNewPasscode').value.trim();
+      const updates = {
+        showEmptyToVisitors: document.getElementById('toggleShowEmpty').checked,
+      };
+      if (newPass) {
+        updates.passcode = newPass;
+      }
+      await persistConfig(updates);
+      closeModal('settingsModal');
+      renderGallery();
+      showToast(newPass ? 'Settings & passcode updated' : 'Settings saved');
+    });
+
+    // -------------------- Slot Editor & Image Compression --------------------
+    function setEditorPreview(src) {
+      const preview = document.getElementById('editorImagePreview');
+      const prompt = document.getElementById('dropZonePrompt');
+      const removeBtn = document.getElementById('btnRemovePhoto');
+
+      state.pendingImageData = src || '';
+      if (src) {
+        preview.src = src;
+        preview.classList.remove('hidden');
+        prompt.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        prompt.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+      }
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 800;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxW) {
+              height = Math.round((height * maxW) / width);
+              width = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0D0C11';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileSelection(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file', 'error');
+        return;
+      }
+      try {
+        const compressed = await compressImageFile(file);
+        document.getElementById('editorImageUrl').value = '';
+        setEditorPreview(compressed);
+        showToast('Photo compressed & ready', 'info');
+      } catch (err) {
+        showToast('Could not process image', 'error');
+      }
+    }
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('editorFileInput');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files?.[0]) handleFileSelection(e.target.files[0]);
+      fileInput.value = '';
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-gold-light', 'bg-obsidian-800');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-gold-light', 'bg-obsidian-800');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-gold-light', 'bg-obsidian-800');
+      if (e.dataTransfer.files?.[0]) handleFileSelection(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('editorImageUrl').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      setEditorPreview(val);
+    });
+
+    document.getElementById('btnRemovePhoto').addEventListener('click', () => {
+      document.getElementById('editorImageUrl').value = '';
+      setEditorPreview('');
+    });
+
+    function openSlotEditor(slotId) {
+      const slot = state.slots.find((s) => s.id === slotId);
+      if (!slot) return;
+      state.editingSlotId = slotId;
+
+      document.getElementById('editorSlotLabel').textContent = `Slot #${slot.slotNumber}`;
+      document.getElementById('editorName').value = slot.name || '';
+      document.getElementById('editorCategory').value = slot.category || 'Earrings';
+      document.getElementById('editorStatus').value = slot.status || 'Available';
+      document.getElementById('editorArtisan').value = slot.artisan || '';
+      document.getElementById('editorPrice').value = slot.price || '';
+      document.getElementById('editorDescription').value = slot.description || '';
+
+      const isUrl = slot.image && !slot.image.startsWith('data:');
+      document.getElementById('editorImageUrl').value = isUrl ? slot.image : '';
+      setEditorPreview(slot.image || '');
+
+      openModal('slotEditorModal');
+    }
+
+    document.getElementById('slotEditorForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const existing = state.slots.find((s) => s.id === state.editingSlotId);
+      if (!existing) return;
+
+      const updated = {
+        ...existing,
+        name: document.getElementById('editorName').value.trim(),
+        category: document.getElementById('editorCategory').value,
+        status: document.getElementById('editorStatus').value,
+        artisan: document.getElementById('editorArtisan').value.trim(),
+        price: document.getElementById('editorPrice').value.trim(),
+        description: document.getElementById('editorDescription').value.trim(),
+        image: state.pendingImageData,
+        updatedAt: Date.now(),
+      };
+
+      await persistSlot(updated);
+      closeModal('slotEditorModal');
+      renderAll();
+      showToast(`Saved Slot #${updated.slotNumber}`);
+    });
+
+    // -------------------- Delete Confirmation --------------------
+    function openDeleteConfirm(slotId) {
+      const slot = state.slots.find((s) => s.id === slotId);
+      if (!slot) return;
+      state.deletingSlotId = slotId;
+      document.getElementById('deleteConfirmText').textContent =
+        `Are you sure you want to delete Slot #${slot.slotNumber}${slot.name ? ` ("${slot.name}")` : ''}?`;
+      openModal('deleteModal');
+    }
+
+    document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+      if (!state.deletingSlotId) return;
+      const target = state.slots.find((s) => s.id === state.deletingSlotId);
+      await removeSlot(state.deletingSlotId);
+      if (state.spotlightSlotId === state.deletingSlotId) {
+        closeSpotlight();
+      }
+      state.deletingSlotId = null;
+      closeModal('deleteModal');
+      renderAll();
+      showToast(`Deleted Slot #${target?.slotNumber || ''}`, 'info');
+    });
+
+    // -------------------- Search & Spotlight Controls --------------------
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('btnClearSearch');
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderGallery();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderGallery();
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      state.activeCategory = 'All';
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryPills();
+      renderGallery();
+    });
+
+    document.getElementById('btnCloseSpotlight').addEventListener('click', closeSpotlight);
+    document.getElementById('btnSpotlightPrevDesktop').addEventListener('click', () => navigateSpotlight(-1));
+    document.getElementById('btnSpotlightNextDesktop').addEventListener('click', () => navigateSpotlight(1));
+    document.getElementById('btnSpotlightPrevMobile').addEventListener('click', () => navigateSpotlight(-1));
+    document.getElementById('btnSpotlightNextMobile').addEventListener('click', () => navigateSpotlight(1));
+
+    document.getElementById('btnSpotlightEdit').addEventListener('click', () => {
+      if (state.spotlightSlotId) {
+        openSlotEditor(state.spotlightSlotId);
+      }
+    });
+
+    // Backdrop click to close spotlight
+    document.getElementById('spotlightModal').addEventListener('click', (e) => {
+      if (e.target.id === 'spotlightModal') {
+        closeSpotlight();
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const openSubModals = ['slotEditorModal', 'passcodeModal', 'stallInfoModal', 'settingsModal', 'deleteModal'];
+        for (const id of openSubModals) {
+          if (!document.getElementById(id).classList.contains('hidden')) {
+            closeModal(id);
+            return;
+          }
+        }
+        if (state.spotlightSlotId) {
+          closeSpotlight();
+        }
+      } else if (state.spotlightSlotId && document.getElementById('slotEditorModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') navigateSpotlight(-1);
+        if (e.key === 'ArrowRight') navigateSpotlight(1);
+      }
+    });
+
+    // Mobile View Preview Toggle
+    document.getElementById('btnToggleMobileView').addEventListener('click', () => {
+      const isMobile = document.body.classList.toggle('mobile-preview');
+      document.getElementById('mobileViewLabel').textContent = isMobile ? 'Desktop View' : 'Mobile View';
+      showToast(isMobile ? 'Switched to Mobile View' : 'Switched to Desktop View', 'info');
+    });
+
+    // Homepage -> Main Page Transition
+    const landingPage = document.getElementById('landingPage');
+    const mainPageWrapper = document.getElementById('mainPageWrapper');
+    let hasEnteredShowcase = false;
+    document.body.style.overflow = 'hidden';
+
+    function enterMainShowcase() {
+      if (hasEnteredShowcase) return;
+      hasEnteredShowcase = true;
+      landingPage.classList.add('landing-exit');
+      mainPageWrapper.classList.remove('opacity-0');
+      mainPageWrapper.classList.add('animate-showcase-reveal');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        landingPage.classList.add('hidden');
+      }, 520);
+    }
+
+    landingPage.addEventListener('click', enterMainShowcase);
+    landingPage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        enterMainShowcase();
+      }
+    });
+
+    // Boot
+    initDataLayer();
+  </script>
+</body>
+</html>
